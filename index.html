@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LittleNest Baby Care Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>♡ LittleNest</h2>
+    <nav>
+        <a href="#" onclick="showPage('home')">Home</a>
+        <a href="#" onclick="showPage('products')">Products</a>
+        <a href="#" onclick="showPage('cart')">Shopping Cart (<span id="cartCount">0</span>)</a>
+        <a href="#" onclick="showPage('checkout')">Checkout</a>
+        <a href="#" onclick="showPage('account')">Account</a>
+        <a href="#" onclick="showPage('login')">Login</a>
+        <a href="#" onclick="showPage('about')">About Us</a>
+        <a href="#" onclick="showPage('contact')">Contact Us</a>
+    </nav>
+</header>
+
+<!-- HOME PAGE -->
+<section id="home" class="page active">
+    <div class="hero">
+        <h1>Everything Your Little One Needs!</h1>
+        <p>Welcome to LittleNest Baby Care Shopping Website.</p>
+        <p>Discover baby products, clothing, toys and feeding essentials.</p>
+        <button onclick="showPage('products')">Shop Now</button>
+    </div>
+
+    <h2>Product Categories</h2>
+
+    <div class="categories">
+        <div class="category" onclick="filterCategory('Diapers & Wipes')">🧷<h3>Diapers & Wipes</h3></div>
+        <div class="category" onclick="filterCategory('Feeding & Nursing')">🍼<h3>Feeding & Nursing</h3></div>
+        <div class="category" onclick="filterCategory('Baby Clothing')">👕<h3>Baby Clothing</h3></div>
+        <div class="category" onclick="filterCategory('Nursery & Maternity')">🛏️<h3>Nursery & Maternity</h3></div>
+        <div class="category" onclick="filterCategory('Toys & Books')">🧸<h3>Toys & Books</h3></div>
+    </div>
+
+    <h2>Featured Products</h2>
+    <div class="products" id="featured"></div>
+</section>
+
+<!-- PRODUCT LISTING -->
+<section id="products" class="page">
+    <h1>Our Products</h1>
+    <input type="text" id="search" placeholder="Search products..." oninput="displayProducts()">
+
+    <select id="categoryFilter" onchange="displayProducts()">
+        <option value="all">All Categories</option>
+        <option>Diapers & Wipes</option>
+        <option>Feeding & Nursing</option>
+        <option>Baby Clothing</option>
+        <option>Nursery & Maternity</option>
+        <option>Toys & Books</option>
+    </select>
+
+    <div class="products" id="productList"></div>
+</section>
+
+<!-- PRODUCT DETAILS -->
+<section id="details" class="page">
+    <h1>Product Details</h1>
+    <div id="detailContent" class="content-box"></div>
+</section>
+
+<!-- SHOPPING CART -->
+<section id="cart" class="page">
+    <h1>Shopping Cart</h1>
+    <div id="cartItems"></div>
+    <h2 id="total"></h2>
+    <button onclick="showPage('checkout')">Proceed to Checkout</button>
+</section>
+
+<!-- CHECKOUT -->
+<section id="checkout" class="page">
+    <h1>Checkout Page</h1>
+    <div class="content-box">
+        <form id="checkoutForm">
+            <h2>Shipping Address</h2>
+            <input id="customerName" placeholder="Full Name" required>
+            <input id="customerEmail" type="email" placeholder="Email Address" required>
+            <input id="customerPhone" placeholder="Phone Number" required>
+            <textarea id="address" placeholder="Shipping Address" required></textarea>
+
+            <h2>Payment Method</h2>
+            <select id="payment">
+                <option>Cash on Delivery</option>
+                <option>UPI (Demo)</option>
+                <option>Card Payment (Demo)</option>
+            </select>
+
+            <h2>Order Summary</h2>
+            <div id="orderSummary"></div>
+
+            <button type="submit">Place Order</button>
+        </form>
+    </div>
+</section>
+
+<!-- USER ACCOUNT -->
+<section id="account" class="page">
+    <h1>My Account</h1>
+    <div class="content-box">
+        <h2>Profile</h2>
+        <p id="profile">Please login to view your profile.</p>
+
+        <h2>Order History</h2>
+        <div id="history">No orders available.</div>
+
+        <h2>Wishlist</h2>
+        <p>Your favourite products will appear here.</p>
+    </div>
+</section>
+
+<!-- LOGIN -->
+<section id="login" class="page">
+    <h1>Login / Register</h1>
+    <div class="content-box">
+        <form id="loginForm">
+            <input id="loginName" placeholder="Enter Your Name" required>
+            <input id="loginEmail" type="email" placeholder="Enter Your Email" required>
+            <button type="submit">Login / Register</button>
+        </form>
+    </div>
+</section>
+
+<!-- ABOUT US -->
+<section id="about" class="page">
+    <h1>About Us</h1>
+    <div class="content-box">
+        <h2>Welcome to LittleNest</h2>
+        <p>LittleNest is an online baby care shopping website providing essential products for babies and parents.</p>
+
+        <h2>Our Mission</h2>
+        <p>Our mission is to provide quality baby products and a simple shopping experience.</p>
+
+        <h2>Our Products</h2>
+        <p>We offer diapers, baby clothing, feeding products, nursery products, toys and books.</p>
+    </div>
+</section>
+
+<!-- CONTACT US -->
+<section id="contact" class="page">
+    <h1>Contact Us</h1>
+    <div class="content-box">
+        <form id="contactForm">
+            <input placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea placeholder="Your Message" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+
+        <h2>Contact Information</h2>
+        <p>Email: support@littlenest.com</p>
+        <p>Phone: +91 98765 43210</p>
+        <p>Location: Chennai, India</p>
+    </div>
+</section>
+
+<footer>
+    <h2>♡ LittleNest</h2>
+    <p>Everything Your Little One Needs!</p>
+    <p>© 2026 LittleNest. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
